@@ -1,33 +1,41 @@
-# Self-Hosted Heritedge Lab
-
 ## Overview
-This project documents my experience setting up a self-hosted environment to deploy backend services and manage storage.
 
-## Stack Used
-- Node.js (backend services)
+This project documents my self-hosted DevOps environment where I deployed multiple backend services and supporting infrastructure using Docker.
+
+## Services Running
+
+- Backend APIs (HeritEdge, Jigyasa)
+- PostgreSQL (multiple instances for different services)
+- Redis (caching)
 - MinIO (object storage)
-- Nextcloud (backup system)
-- Linux server (Ubuntu)
-- Manual deployment (later improved with process management)
+- Nextcloud (file storage & backup)
+- Uptime Kuma (monitoring)
+- Watchtower (auto container updates)
 
-## System Design
-- Backend services run on the server
-- MinIO handles object storage
-- Nextcloud used for backup and file access
-- Services interact over local ports
+## Key Learning
 
-## Key Learnings
-- Managing multiple services on a single server
-- Handling service failures and debugging
-- Understanding storage systems (object vs file storage)
-- Importance of structured deployment
+Managing multiple containers helped me understand:
+- Service isolation
+- Port management
+- Dependency handling (DB, cache, storage)
+- Monitoring and uptime tracking
 
-## Limitations
-- Initial setup was manual and not fully reproducible
-- No containerization yet
-- Limited automation
+## Challenges Faced
+
+- Container restart issues (misconfiguration)
+- Managing multiple database instances
+- Lack of centralized orchestration
+- Debugging failing containers
+
+## Current Limitations
+
+- No unified docker-compose setup
+- Some containers restarting due to config issues
+- Redundant services (multiple Redis/Postgres)
 
 ## Future Improvements
-- Dockerizing services
-- Adding CI/CD
-- Reverse proxy with Nginx
+
+- Refactor into a clean docker-compose architecture
+- Remove redundant containers
+- Add reverse proxy (Nginx)
+- Improve monitoring and logging
